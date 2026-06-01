@@ -154,6 +154,10 @@ zone2-companion/
 │   └── utils/            # Download, sanitize, file-type, session-key helpers
 ├── scripts/
 │   └── botctl.sh         # Service control (start/stop/restart/log)
+├── AGENTS.md             # Agent instructions (source of truth, cross-tool)
+├── CLAUDE.md             # Claude Code bridge (imports AGENTS.md)
+├── GEMINI.md             # Gemini bridge (imports AGENTS.md)
+├── .cursor/rules/        # Cursor rule (points to AGENTS.md)
 ├── .env.example
 ├── package.json
 └── tsconfig.json
@@ -170,3 +174,14 @@ Runtime settings (TTS preferences, session history) are persisted to `~/.zone2bo
 - **[Groq Orpheus](https://console.groq.com/docs/text-to-speech)** — text-to-speech primary, free tier (100 req/day)
 - **[edge-tts](https://github.com/rany2/edge-tts)** — unlimited TTS fallback via Microsoft Edge online voices, no API key
 - **ffmpeg** — WAV to OGG/Opus conversion for Telegram voice notes
+
+## AI agent compatibility
+
+Developer instructions follow the [`AGENTS.md`](https://agents.md/) open standard, so the
+codebase can be edited from any AI coding tool (Codex, Cursor, Copilot, Windsurf read it
+natively; Claude Code via `CLAUDE.md`, Gemini via `GEMINI.md`, both importing `AGENTS.md`).
+`AGENTS.md` is the single source of truth, so the rules never drift across tools.
+
+Note: the *product's runtime* bridges Telegram to Claude Code via the Claude Agent SDK, so
+running the bot depends on Claude Code. The cross-tool support covers *working on the code*,
+not swapping out that runtime.

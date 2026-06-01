@@ -1,0 +1,10 @@
+---
+description: Project instructions for Zone2 Companion
+alwaysApply: true
+---
+
+The full developer guide for this project lives in `AGENTS.md` at the repo root:
+project structure, run commands, `.env` config, the three hard rules, and the
+TTS/edge-tts internals. Read it before editing.
+
+@AGENTS.md
